@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Odontológica Sonrisa Perfecta</title>
+  <meta
+    name="description"
+    content="Recupera la confianza en tu sonrisa con atención odontológica cálida, moderna y personalizada en Colombia. Agenda tu cita por WhatsApp."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8cgY6z4A6R+G7Kf1Z8RkL1Xslr0Xbg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  >
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --surface-soft: #eef6fb;
+      --primary: #0f6c81;
+      --primary-dark: #0a4f5f;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --text: #173042;
+      --muted: #5f7583;
+      --border: rgba(15, 108, 129, 0.12);
+      --shadow: 0 18px 45px rgba(17, 50, 69, 0.12);
+      --shadow-soft: 0 10px 24px rgba(17, 50, 69, 0.08);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --container: 1180px;
+      --header-height: 84px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 24%),
+        radial-gradient(circle at top right, rgba(15, 108, 129, 0.12), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 5.5rem 0;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 108, 129, 0.1);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .nav {
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #2aa7bf);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      min-height: 54px;
+      padding: 0.9rem 1.5rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #4ade80);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 14px 28px rgba(34, 197, 94, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .cta-button:hover,
+    .cta-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px rgba(34, 197, 94, 0.35);
+      background: linear-gradient(135deg, var(--accent-dark), #22c55e);
+    }
+
+    .hero {
+      padding: 3rem 0 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 1.3rem;
+    }
+
+    .hero-copy p {
+      max-width: 620px;
+      font-size: 1.06rem;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .hero-points span {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.95rem 1rem;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      color: var(--text);
+      font-weight: 500;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-points i {
+      color: var(--primary);
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-image {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      min-height: 460px;
+    }
+
+    .hero-image img {
+      height: 100%;
+      min-height: 460px;
+    }
+
+    .hero-card {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      padding: 1rem;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .hero-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .services-grid,
+    .reviews-grid,
+    .contact-grid {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    .service-card,
+    .review-card,
+    .contact-card,
+    .trust-list li,
+    .final-cta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .service-card {
+      padding: 1.7rem;
+      border-radius: var(--radius-md);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover,
+    .service-card:focus-within {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: rgba(15, 108, 129, 0.22);
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(15, 108, 129, 0.14), rgba(42, 167, 191, 0.2));
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    .service-card p {
+      margin-top: 0.6rem;
+    }
+
+    .about {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(238, 246, 251, 0.75));
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-copy {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .trust-list {
+      display: grid;
+      gap: 0.9rem;
+      padding: 0;
+      margin: 0.6rem 0 0;
+      list-style: none;
+    }
+
+    .trust-list li {
+      padding: 1rem 1.15rem;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .trust-list i {
+      color: var(--primary);
+    }
+
+    .about-image {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      min-height: 440px;
+    }
+
+    .about-image img {
+      height: 100%;
+      min-height: 440px;
+    }
+
+    .review-card {
+      padding: 1.6rem;
+      border-radius: var(--radius-md);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 0.2rem;
+      margin-bottom: 1rem;
+      color: #f4b740;
+    }
+
+    .review-card p {
+      margin-bottom: 1rem;
+    }
+
+    .review-author {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .review-author span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .contact-grid {
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: 1.7rem;
+      border-radius: var(--radius-md);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 0.95rem;
+      align-items: flex-start;
+    }
+
+    .contact-item i {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(15, 108, 129, 0.1);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .map-frame {
+      border: 0;
+      width: 100%;
+      min-height: 100%;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .final-cta {
+      padding: 2rem;
+      border-radius: 32px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top, rgba(42, 167, 191, 0.18), transparent 36%),
+        linear-gradient(135deg, #ffffff, #eef9f5);
+    }
+
+    .final-cta p {
+      max-width: 640px;
+      margin: 0.85rem auto 1.5rem;
+    }
+
+    .site-footer {
+      padding: 2rem 0 3rem;
+      text-align: center;
+    }
+
+    .site-footer p {
+      font-size: 0.95rem;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1100;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #4ade80);
+      color: #fff;
+      font-size: 1.7rem;
+      box-shadow: 0 18px 28px rgba(34, 197, 94, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .floating-whatsapp:hover,
+    .floating-whatsapp:focus-visible {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 22px 34px rgba(34, 197, 94, 0.4);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .reviews-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) {
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 1rem;
+        right: 1rem;
+        display: grid;
+        gap: 0.4rem;
+        padding: 1rem;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .nav-links.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        padding: 0.75rem 0.6rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section {
+        padding: 4.2rem 0;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image,
+      .hero-image img,
+      .about-image,
+      .about-image img {
+        min-height: 320px;
+      }
+
+      .container {
+        width: min(calc(100% - 1.2rem), var(--container));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark"><i class="fa-solid fa-tooth"></i></span>
+        <span>
+          Clínica Odontológica Sonrisa Perfecta
+          <small>Odontología estética y familiar en Bogotá</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="main-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#reseñas">Reseñas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><i class="fa-solid fa-shield-heart"></i> Atención cálida, segura y confiable</span>
+          <h1>La sonrisa que te da confianza empieza con una cita bien atendida.</h1>
+          <p>
+            En Clínica Odontológica Sonrisa Perfecta te ayudamos a verte y sentirte mejor con un trato humano,
+            resultados naturales y acompañamiento cercano desde el primer mensaje.
+          </p>
+          <a class="cta-button" href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            Agenda tu cita por WhatsApp
+          </a>
+          <div class="hero-points">
+            <span><i class="fa-solid fa-check-circle"></i> Valoración con enfoque personalizado</span>
+            <span><i class="fa-solid fa-check-circle"></i> Tecnología moderna para más tranquilidad</span>
+            <span><i class="fa-solid fa-check-circle"></i> Horarios pensados para tu ritmo de vida</span>
+            <span><i class="fa-solid fa-check-circle"></i> Ubicación central y fácil de llegar</span>
+          </div>
+        </div>
+
+        <div class="hero-media reveal">
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+              alt="Odontóloga atendiendo a una paciente en un consultorio moderno"
+            >
+          </div>
+          <div class="hero-card">
+            <div>
+              <strong>+12 años</strong>
+              <span>Generando confianza sonrisa a sonrisa</span>
+            </div>
+            <div>
+              <strong>Atención humana</strong>
+              <span>Te explicamos todo con claridad y calma</span>
+            </div>
+            <div>
+              <strong>Resultados visibles</strong>
+              <span>Cuidamos tu bienestar y tu estética dental</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow"><i class="fa-solid fa-stethoscope"></i> Nuestros Servicios</span>
+          <h2>Soluciones odontológicas pensadas para que sonrías con seguridad.</h2>
+          <p>
+            Cada tratamiento está orientado a que recuperes comodidad, confianza y bienestar con una atención clara,
+            amable y enfocada en lo que realmente necesitas.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-tooth"></i></div>
+            <h3>Odontología General</h3>
+            <p>Cuida tu salud oral a tiempo y evita molestias mayores con revisiones que te dan tranquilidad.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Blanqueamiento Dental</h3>
+            <p>Devuélvele luz a tu sonrisa con un cambio visible que mejora tu imagen y tu seguridad al hablar.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-teeth-open"></i></div>
+            <h3>Ortodoncia</h3>
+            <p>Alinea tu sonrisa con opciones cómodas y acompañamiento cercano para ver avances reales.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3>Implantes Dentales</h3>
+            <p>Recupera la seguridad para comer, hablar y sonreír con soluciones firmes y de apariencia natural.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-child-reaching"></i></div>
+            <h3>Odontopediatría</h3>
+            <p>Haz que tus hijos vivan una experiencia amable y tranquila mientras protegemos su sonrisa desde temprano.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h3>Diseño de Sonrisa</h3>
+            <p>Logra una sonrisa armónica y natural que refleje lo mejor de ti sin perder tu esencia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="nosotros">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow"><i class="fa-solid fa-award"></i> ¿Por qué elegirnos?</span>
+          <h2>Más que tratamientos, te damos confianza para volver a sonreír sin miedo.</h2>
+          <p>
+            Somos una clínica odontológica en Bogotá enfocada en brindar atención humana, honesta y profesional.
+            Combinamos experiencia, tecnología moderna y un trato cercano para que te sientas acompañado en cada paso.
+            Aquí te escuchamos, resolvemos tus dudas y te proponemos soluciones claras para tu bienestar.
+          </p>
+          <ul class="trust-list">
+            <li><i class="fa-solid fa-medal"></i> Más de 12 años de experiencia cuidando sonrisas colombianas</li>
+            <li><i class="fa-solid fa-user-doctor"></i> Atención personalizada según tus necesidades y objetivos</li>
+            <li><i class="fa-solid fa-laptop-medical"></i> Tecnología moderna para diagnósticos más precisos y cómodos</li>
+            <li><i class="fa-solid fa-hand-holding-heart"></i> Trato cálido para que te sientas tranquilo desde el inicio</li>
+          </ul>
+        </div>
+
+        <div class="about-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
+            alt="Equipo odontológico en clínica moderna y profesional"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reseñas">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow"><i class="fa-solid fa-star"></i> Lo que dicen nuestros pacientes</span>
+          <h2>Historias reales de personas que hoy sonríen con más tranquilidad.</h2>
+          <p>
+            La confianza se construye con resultados, buen trato y una atención que realmente te hace sentir en buenas manos.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-stars" aria-label="Calificación de 5 estrellas">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p>
+              “Llegué con mucho susto porque llevaba tiempo aplazando mi tratamiento, pero me sentí súper bien atendida.
+              Me explicaron todo con paciencia y salí feliz con el resultado.”
+            </p>
+            <div class="review-author">Laura Milena Gómez <span>Paciente de Bogotá</span></div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-stars" aria-label="Calificación de 5 estrellas">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p>
+              “Me hice un blanqueamiento y el cambio fue justo lo que quería: natural, bonito y sin exagerar.
+              La atención por WhatsApp también fue rapidísima y muy amable.”
+            </p>
+            <div class="review-author">Andrés Felipe Rojas <span>Paciente de Chía</span></div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-stars" aria-label="Calificación de 5 estrellas">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p>
+              “Llevé a mi hija y nos encantó el trato. Todo fue muy cálido, cero traumático y se nota el profesionalismo.
+              Ya agendamos nuestro siguiente control.”
+            </p>
+            <div class="review-author">Natalia Fernanda Pérez <span>Paciente de Soacha</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> Contáctanos</span>
+          <h2>Estamos listos para ayudarte a dar el primer paso.</h2>
+          <p>
+            Escríbenos por WhatsApp y agenda tu valoración de forma rápida. Estamos en una zona central, fácil de ubicar y pensada para tu comodidad.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <div class="contact-item">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <div>
+                <h3>Dirección</h3>
+                <p>Carrera 15 # 93A-62, Consultorio 402, Bogotá, Colombia</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fa-solid fa-phone-volume"></i>
+              <div>
+                <h3>Teléfono</h3>
+                <p>+57 300 123 4567</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <h3>Correo electrónico</h3>
+                <p>hola@sonrisaperfecta.com.co</p>
+              </div>
+            </div>
+
+            <a class="cta-button" href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-whatsapp"></i>
+              Agenda tu cita por WhatsApp
+            </a>
+          </div>
+
+          <div class="reveal">
+            <iframe
+              class="map-frame"
+              title="Mapa de ubicación de la clínica"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Carrera%2015%20%2393A-62%20Bogot%C3%A1&z=15&output=embed"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="final-cta reveal">
+          <span class="eyebrow"><i class="fa-solid fa-message"></i> Agenda hoy mismo</span>
+          <h2>Tu nueva sonrisa comienza hoy.</h2>
+          <p>
+            Si llevas tiempo pensando en mejorar tu salud oral o recuperar la seguridad al sonreír, este es el momento.
+            Escríbenos por WhatsApp y recibe una atención cercana, clara y confiable desde el primer contacto.
+          </p>
+          <a class="cta-button" href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            Agenda tu cita por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Clínica Odontológica Sonrisa Perfecta</strong></p>
+      <p>&copy; 2026 Clínica Odontológica Sonrisa Perfecta. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a
+    class="floating-whatsapp"
+    href="https://wa.me/573001234567"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Abrir WhatsApp para agendar cita"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const navItems = document.querySelectorAll(".nav-links a");
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if (menuButton && navLinks) {
+      menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("is-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.innerHTML = isOpen
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          navLinks.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15
+      }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
